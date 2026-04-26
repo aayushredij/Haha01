@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You Shruu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.15);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: #667eea;
+            margin-bottom: 40px;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .control-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .control-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .control-button:active {
+            transform: translateY(-1px);
+        }
+
+        .control-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .play-pause-button {
+            width: 70px;
+            height: 70px;
+            font-size: 1.5rem;
+        }
+
+        .current-language {
+            margin-top: 20px;
+            min-height: 120px;
+        }
+
+        .language-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .language-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #764ba2;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .language-name.show,
+        .language-text.show {
+            opacity: 1;
+        }
+
+        .progress-container {
+            margin-top: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .volume-control {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .volume-icon {
+            font-size: 1.2rem;
+        }
+
+        .volume-slider {
+            width: 150px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 30px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .controls {
+                gap: 10px;
+            }
+
+            .control-button {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+
+            .play-pause-button {
+                width: 60px;
+                height: 60px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <h1>I Love You Shru</h1>
+        <p class="subtitle">in 31 melodic languages</p>
+        
+        <div class="controls">
+            <button class="control-button" id="prevButton" disabled title="Previous">
+                <span>⏮</span>
+            </button>
+            <button class="control-button play-pause-button" id="playPauseButton" title="Play">
+                <span>▶</span>
+            </button>
+            <button class="control-button" id="nextButton" disabled title="Next">
+                <span>⏭</span>
+            </button>
+            <button class="control-button" id="restartButton" disabled title="Restart">
+                <span>⟲</span>
+            </button>
+        </div>
+
+        <div class="current-language">
+            <div class="language-name" id="languageName"></div>
+            <div class="language-text" id="languageText"></div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span id="currentCount">0 / 31</span>
+            </div>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="volume-control">
+            <span class="volume-icon">🔊</span>
+            <input type="range" min="0" max="100" value="70" class="volume-slider" id="volumeSlider">
+        </div>
+
+        <p class="note">🎵 Best experienced with sound on</p>
+    </div>
+
+    <!-- Background music using Web Audio API -->
+    <script>
+        // Languages arranged to avoid similar-sounding languages consecutively
+        const languages = [
+            { name: "English (For Shru)", text: "I Love You Shru", lang: "en-US" },
+            { name: "French", text: "Je t'aime", lang: "fr-FR" },
+            { name: "Japanese", text: "愛してる", lang: "ja-JP" },
+            { name: "Spanish", text: "Te amo", lang: "es-ES" },
+            { name: "Hindi", text: "मैं तुमसे प्यार करता हूँ", lang: "hi-IN" },
+            { name: "Italian", text: "Ti amo", lang: "it-IT" },
+            { name: "Korean", text: "사랑해", lang: "ko-KR" },
+            { name: "Portuguese", text: "Eu te amo", lang: "pt-PT" },
+            { name: "Arabic", text: "أنا أحبك", lang: "ar-SA" },
+            { name: "German", text: "Ich liebe dich", lang: "de-DE" },
+            { name: "Thai", text: "ฉันรักคุณ", lang: "th-TH" },
+            { name: "Russian", text: "Я тебя люблю", lang: "ru-RU" },
+            { name: "Chinese", text: "我爱你", lang: "zh-CN" },
+            { name: "Greek", text: "Σ' αγαπώ", lang: "el-GR" },
+            { name: "Turkish", text: "Seni seviyorum", lang: "tr-TR" },
+            { name: "Romanian", text: "Te iubesc", lang: "ro-RO" },
+            { name: "Vietnamese", text: "Anh yêu em", lang: "vi-VN" },
+            { name: "Polish", text: "Kocham cię", lang: "pl-PL" },
+            { name: "Indonesian", text: "Aku cinta kamu", lang: "id-ID" },
+            { name: "Swedish", text: "Jag älskar dig", lang: "sv-SE" },
+            { name: "Hebrew", text: "אני אוהב אותך", lang: "he-IL" },
+            { name: "Dutch", text: "Ik hou van jou", lang: "nl-NL" },
+            { name: "Tamil", text: "நான் உன்னை காதலிக்கிறேன்", lang: "ta-IN" },
+            { name: "Czech", text: "Miluji tě", lang: "cs-CZ" },
+            { name: "Bengali", text: "আমি তোমাকে ভালোবাসি", lang: "bn-IN" },
+            { name: "Hungarian", text: "Szeretlek", lang: "hu-HU" },
+            { name: "Filipino", text: "Mahal kita", lang: "fil-PH" },
+            { name: "Finnish", text: "Rakastan sinua", lang: "fi-FI" },
+            { name: "Catalan", text: "T'estimo", lang: "ca-ES" },
+            { name: "Norwegian", text: "Jeg elsker deg", lang: "nb-NO" },
+            { name: "Danish", text: "Jeg elsker dig", lang: "da-DK" }
+        ];
+
+        let currentIndex = 0;
+        let isPlaying = false;
+        let isPaused = false;
+        let utterance = null;
+        let audioContext = null;
+        let backgroundMusic = null;
+
+        const playPauseButton = document.getElementById('playPauseButton');
+        const prevButton = document.getElementById('prevButton');
+        const nextButton = document.getElementById('nextButton');
+        const restartButton = document.getElementById('restartButton');
+        const languageName = document.getElementById('languageName');
+        const languageText = document.getElementById('languageText');
+        const progressFill = document.getElementById('progressFill');
+        const progressBar = document.getElementById('progressBar');
+        const currentCount = document.getElementById('currentCount');
+        const volumeSlider = document.getElementById('volumeSlider');
+
+        // Simple background music generator using Web Audio API
+        function createBackgroundMusic() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const gainNode = audioContext.createGain();
+            gainNode.connect(audioContext.destination);
+            gainNode.gain.value = 0.15; // Soft background volume
+
+            // Create a gentle, romantic ambient sound
+            function playNote(frequency, startTime, duration) {
+                const oscillator = audioContext.createOscillator();
+                const noteGain = audioContext.createGain();
+                
+                oscillator.connect(noteGain);
+                noteGain.connect(gainNode);
+                
+                oscillator.frequency.value = frequency;
+                oscillator.type = 'sine';
+                
+                noteGain.gain.setValueAtTime(0, startTime);
+                noteGain.gain.linearRampToValueAtTime(0.1, startTime + 0.5);
+                noteGain.gain.linearRampToValueAtTime(0, startTime + duration);
+                
+                oscillator.start(startTime);
+                oscillator.stop(startTime + duration);
+            }
+
+            // Romantic chord progression (simplified)
+            const notes = [
+                // C major chord with variations
+                [261.63, 329.63, 392.00], // C E G
+                [293.66, 349.23, 440.00], // D F# A
+                [246.94, 311.13, 369.99], // B D F#
+                [261.63, 329.63, 392.00]  // C E G
+            ];
+
+            let time = audioContext.currentTime;
+            function scheduleMusic() {
+                for (let i = 0; i < 4; i++) {
+                    notes[i].forEach(freq => {
+                        playNote(freq, time, 4);
+                    });
+                    time += 4;
+                }
+                // Schedule next iteration
+                setTimeout(scheduleMusic, 15000);
+            }
+
+            scheduleMusic();
+            return gainNode;
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 20000);
+        }
+
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => createHeart(), i * 1000);
+        }
+        setInterval(() => createHeart(), 2000);
+
+        function updateDisplay() {
+            languageName.classList.remove('show');
+            languageText.classList.remove('show');
+            
+            setTimeout(() => {
+                const current = languages[currentIndex];
+                languageName.textContent = current.name;
+                languageText.textContent = current.text;
+                
+                languageName.classList.add('show');
+                languageText.classList.add('show');
+                
+                const progress = ((currentIndex + 1) / languages.length) * 100;
+                progressFill.style.width = progress + '%';
+                currentCount.textContent = `${currentIndex + 1} / ${languages.length}`;
+            }, 300);
+        }
+
+        function updateControls() {
+            prevButton.disabled = currentIndex === 0 || !isPlaying;
+            nextButton.disabled = currentIndex >= languages.length - 1 || !isPlaying;
+            restartButton.disabled = !isPlaying && currentIndex === 0;
+        }
+
+        function speak() {
+            if (currentIndex >= languages.length) {
+                isPlaying = false;
+                isPaused = false;
+                playPauseButton.innerHTML = '<span>⟲</span>';
+                playPauseButton.title = 'Play Again';
+                updateControls();
+                return;
+            }
+
+            const current = languages[currentIndex];
+            updateDisplay();
+            updateControls();
+
+            utterance = new SpeechSynthesisUtterance(current.text);
+            utterance.lang = current.lang;
+            utterance.rate = 0.8;
+            utterance.pitch = 1.1;
+            utterance.volume = volumeSlider.value / 100;
+
+            utterance.onend = () => {
+                if (isPlaying && !isPaused) {
+                    setTimeout(() => {
+                        currentIndex++;
+                        speak();
+                    }, 1500);
+                }
+            };
+
+            utterance.onerror = (event) => {
+                console.log('Speech error for', current.name, event);
+                if (isPlaying && !isPaused) {
+                    currentIndex++;
+                    speak();
+                }
+            };
+
+            speechSynthesis.speak(utterance);
+        }
+
+        playPauseButton.addEventListener('click', () => {
+            if (!isPlaying && currentIndex >= languages.length) {
+                // Restart from beginning
+                currentIndex = 0;
+                progressFill.style.width = '0%';
+            }
+
+            if (!isPlaying) {
+                // Start playing
+                isPlaying = true;
+                isPaused = false;
+                playPauseButton.innerHTML = '<span>⏸</span>';
+                playPauseButton.title = 'Pause';
+                
+                // Start background music
+                if (!backgroundMusic) {
+                    backgroundMusic = createBackgroundMusic();
+                } else if (audioContext) {
+                    audioContext.resume();
+                }
+                
+                speak();
+            } else if (!isPaused) {
+                // Pause
+                isPaused = true;
+                speechSynthesis.pause();
+                if (audioContext) {
+                    audioContext.suspend();
+                }
+                playPauseButton.innerHTML = '<span>▶</span>';
+                playPauseButton.title = 'Resume';
+            } else {
+                // Resume
+                isPaused = false;
+                speechSynthesis.resume();
+                if (audioContext) {
+                    audioContext.resume();
+                }
+                playPauseButton.innerHTML = '<span>⏸</span>';
+                playPauseButton.title = 'Pause';
+            }
+            
+            updateControls();
+        });
+
+        prevButton.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                speechSynthesis.cancel();
+                currentIndex--;
+                speak();
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentIndex < languages.length - 1) {
+                speechSynthesis.cancel();
+                currentIndex++;
+                speak();
+            }
+        });
+
+        restartButton.addEventListener('click', () => {
+            speechSynthesis.cancel();
+            currentIndex = 0;
+            progressFill.style.width = '0%';
+            if (isPlaying) {
+                speak();
+            } else {
+                languageName.classList.remove('show');
+                languageText.classList.remove('show');
+                currentCount.textContent = '0 / 31';
+            }
+            updateControls();
+        });
+
+        // Progress bar click to skip
+        progressBar.addEventListener('click', (e) => {
+            if (!isPlaying) return;
+            
+            const rect = progressBar.getBoundingClientRect();
+            const clickPosition = (e.clientX - rect.left) / rect.width;
+            const targetIndex = Math.floor(clickPosition * languages.length);
+            
+            if (targetIndex !== currentIndex && targetIndex >= 0 && targetIndex < languages.length) {
+                speechSynthesis.cancel();
+                currentIndex = targetIndex;
+                speak();
+            }
+        });
+
+        // Volume control
+        volumeSlider.addEventListener('input', (e) => {
+            if (utterance && speechSynthesis.speaking) {
+                // Volume change will apply to next utterance
+            }
+        });
+
+        // Stop everything on page unload
+        window.addEventListener('beforeunload', () => {
+            speechSynthesis.cancel();
+            if (audioContext) {
+                audioContext.close();
+            }
+        });
+    </script>
+</body>
+</html>
